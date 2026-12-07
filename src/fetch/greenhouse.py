@@ -16,6 +16,8 @@ from typing import Optional
 
 import requests
 
+from src.fetch.http import SESSION
+
 from src.normalize.sections import bucket_section
 
 API_URL = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
@@ -169,7 +171,7 @@ def parse_payload(payload) -> list:
 
 def fetch(board_token: str, session=None) -> FetchResult:
     url = API_URL.format(token=board_token)
-    sess = session or requests
+    sess = session or SESSION
     last_error = None
     last_status = None
 
